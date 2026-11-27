@@ -13,14 +13,25 @@ const cat = createCounterCat(THREE, {
   scene,
   camera,
   position: new THREE.Vector3(0, 1, 0),
+  purrDurationMs: 5000,
+  awakeDurationMs: 30000,
   rotationY: Math.PI / 4
 });
 ```
 
 Place the origin at the surface beneath the paws. The cat faces local positive Z. Position defaults to the parent scene origin and rotation defaults to zero radians.
 
+Timing options accept finite, nonnegative numbers in milliseconds.
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `purrDurationMs` | 10000 | Length of a new purr. Petting during a purr adds twice this duration. Set to zero to disable purring. |
+| `awakeDurationMs` | 20000 | Time after the most recent pet before the cat starts lying down. The transition takes another 2500 ms. |
+
+When sharing a state, set these options on `createCatState({purrDurationMs, awakeDurationMs})`. A supplied state owns its timers.
+
 - Call `cat.update({audioContext})` before each render. Supply a running Web Audio context to hear positional purring. Calling `cat.update()` animates the cat silently.
-- Call `cat.state.pet()` when your interaction handler detects a pet. The first touch wakes a sleeping cat. Another touch while awake starts a ten-second purr. Each touch during a purr extends it by twenty seconds. The return value tells you whether the cat is purring.
+- Call `cat.state.pet()` when your interaction handler detects a pet. The first touch wakes a sleeping cat. Another touch while awake starts or extends the purr and resets the awake timer. The return value tells you whether the cat is purring.
 - Call `cat.dispose()` when removing the cat to release its geometry, materials, and audio resources.
 - To preserve interaction state across scene changes, create it with the exported `createCatState()` and pass it as the `state` option each time you create the model. By default each cat gets its own state.
 

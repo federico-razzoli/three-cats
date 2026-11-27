@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-export function createCatState(){
+export function createCatState({purrDurationMs=10000,awakeDurationMs=20000}={}){
+  for(const [name,value] of Object.entries({purrDurationMs,awakeDurationMs})){
+    if(!Number.isFinite(value)||value<0)throw new RangeError(name+' must be a finite, nonnegative duration in milliseconds');
+  }
+  const lieDownMs=2500;
   let catPurrUntil=0;
   let catWoke=-Infinity,catTouched=-Infinity,catAlertAtTouch=0;
   function easeCat(t){
@@ -9,19 +13,19 @@ export function createCatState(){
   function pose(now=performance.now()){
     const idle=now-catTouched;
     const alert=catAlertAtTouch+(1-catAlertAtTouch)*easeCat(idle/600);
-    const awake=alert*(1-easeCat((idle-20000)/2500));
+    const awake=alert*(1-easeCat((idle-awakeDurationMs)/lieDownMs));
     const age=now-catWoke;
     const stretch=awake*easeCat(age/650)*(1-easeCat((age-950)/850));
     return {stretch,sit:awake*easeCat((age-950)/850)};
   }
   function pet(now=performance.now()){
     const idle=now-catTouched;
-    const asleep=idle>=22500;
-    catAlertAtTouch=asleep?0:1-easeCat((idle-20000)/2500);
+    const asleep=idle>=awakeDurationMs+lieDownMs;
+    catAlertAtTouch=asleep?0:1-easeCat((idle-awakeDurationMs)/lieDownMs);
     if(asleep)catWoke=now;
     catTouched=now;
-    if(catPurrUntil>now)catPurrUntil+=20000;
-    else if(!asleep)catPurrUntil=now+10000;
+    if(catPurrUntil>now)catPurrUntil+=2*purrDurationMs;
+    else if(!asleep)catPurrUntil=now+purrDurationMs;
     return catPurrUntil>now;
   }
   return {pose,pet,get purrUntil(){return catPurrUntil;}};
@@ -73,7 +77,7 @@ function createCatPurr(THREE,context,camera,root,refDistance){
     }
   };
 }
-export function createCounterCat(THREE,{scene,camera,position,rotationY=0,state=createCatState(),refDistance=2.58}){
+export function createCounterCat(THREE,{scene,camera,position,rotationY=0,purrDurationMs,awakeDurationMs,state=createCatState({purrDurationMs,awakeDurationMs}),refDistance=2.58}){
   let purr,scheduledUntil=0;
   let nextBlink=0;
   let lookYaw=0,lookPitch=0,lastLookTime=performance.now();
