@@ -1,8 +1,8 @@
 # Three.js cat
 
-A small black cat for a Three.js scene. It sleeps, stretches awake when petted, follows a nearby camera with its eyes and head while sitting, and purrs when petted again. The model and sound are generated at runtime.
+A small black cat for a Three.js scene. She sleeps, stretches awake when petted, follows a nearby camera with its eyes and head while sitting, and purrs when petted again. The purr sound's volume depends on her distance from the camera. The model and sound are generated at runtime.
 
-Her name is Bonnie, from one of the author's cats.
+Her recommended name is Bonnie, from one of the author's cats.
 
 ## Screenshots
 
