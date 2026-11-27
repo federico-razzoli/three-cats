@@ -58,6 +58,10 @@ The optional `options` object defaults to `{}`. It accepts `purrDurationMs` (def
 
 Use `cat.state` to access the model’s state. The read-only `state.purrUntil` property gives the purr end time on the same clock as `pet` and `pose`.
 
+## Agent skill
+
+[Three-cats integration skill](skills/three-cats/SKILL.md) covers scene setup, petting, positional audio, and cleanup.
+
 ## License
 
 GNU Affero General Public License, version 3 only. See LICENSE.
