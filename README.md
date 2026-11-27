@@ -2,11 +2,13 @@
 
 A small black cat for a Three.js scene. It sleeps, stretches awake when petted, follows a nearby camera with its eyes and head while sitting, and purrs when petted again. The model and sound are generated at runtime.
 
+Her name is Bonnie, from one of the author's cats.
+
 ## Screenshots
 
 | Sleeping | Sitting |
 | --- | --- |
-| ![Black cat curled up asleep on a white background](screenshots/sleeping.png) | ![Black cat sitting upright on a white background](screenshots/sitting.png) |
+| ![Bonnie the Cat curled up asleep on a white background](screenshots/sleeping.png) | ![Bonnie the Cat sitting upright on a white background](screenshots/sitting.png) |
 
 ## Use in a browser
 
@@ -15,7 +17,7 @@ Copy `cat.js` into your application and import it as an ES module. Pass the same
 ```js
 import {createCat} from './cat.js';
 
-const cat = createCat(THREE, {
+const BONNIE = createCat(THREE, {
   scene,
   camera,
   position: new THREE.Vector3(0, 1, 0),
@@ -64,4 +66,5 @@ Use `cat.state` to access the model’s state. The read-only `state.purrUntil` p
 
 ## License
 
+Copyright Federico Razzoli 2026.
 GNU Affero General Public License, version 3 only. See LICENSE.
