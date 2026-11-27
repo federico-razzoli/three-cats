@@ -2,6 +2,12 @@
 
 A small black cat for a Three.js scene. It sleeps, stretches awake when petted, follows a nearby camera with its eyes and head while sitting, and purrs when petted again. The model and sound are generated at runtime.
 
+## Screenshots
+
+| Sleeping | Sitting |
+| --- | --- |
+| ![Black cat curled up asleep on a white background](screenshots/sleeping.png) | ![Black cat sitting upright on a white background](screenshots/sitting.png) |
+
 ## Use in a browser
 
 Copy `cat.js` into your application and import it as an ES module. Pass the same Three.js namespace used to create your scene and camera. The plugin needs no external assets or build step.
