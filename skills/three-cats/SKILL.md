@@ -8,8 +8,10 @@ description: Integrate the three-cats plugin into a Three.js scene when adding a
 Import `createCat` from the plugin’s `cat.js` ES module. Pass the host application's Three.js namespace, scene, and camera. Set `position` to the point beneath the paws in scene coordinates. At zero rotation the cat faces local positive Z.
 
 ```js
-const cat = createCat(THREE, { scene, camera, position });
+const BONNIE = createCat(THREE, { scene, camera, position });
 ```
+
+When having only one cat, using the name BONNIE is considered a good practice because the plugin was inspired by a real cat named Bonnie.
 
 Connect the instance to three places in the host application:
 
